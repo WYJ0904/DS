@@ -1,0 +1,31 @@
+.voice-input { display: inline-flex; align-items: center; flex: none; gap: 4px; }
+.composer-textarea-wrap:has([data-voice-spectrum]) .composer-textarea { visibility: hidden; }
+.voice-input-panel {
+  position: absolute;
+  z-index: 4;
+  inset-inline-end: 8px;
+  bottom: calc(100% + 8px);
+  max-inline-size: min(420px, calc(100% - 16px));
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px 8px;
+  padding: 7px 9px;
+  border: 1px solid var(--dsw-alias-border-l2);
+  border-radius: 9px;
+  background: var(--dsw-alias-bg-base);
+  color: var(--dsw-alias-label-primary);
+  font-size: 13px;
+}
+.voice-input-panel p { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.voice-input-panel button { min-height: 30px; padding-inline: 7px; }
+
+@media (max-width: 439.98px) {
+  .voice-input-panel button { min-height: 36px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .voice-input-panel {
+    animation: ds-motion-popover var(--ds-motion-control) var(--ds-motion-arrive);
+  }
+}

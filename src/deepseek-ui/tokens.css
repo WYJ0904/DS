@@ -1,0 +1,61 @@
+/* DeepSeek Chat Demo src/app/theme.css @ cdf9617c (MIT).
+ * Copyright (c) 2026 DeepSeek. See /licenses/deepseek-chat-demo.txt.
+ */
+.workspace {
+  --ds-motion-feedback: 120ms;
+  --ds-motion-control: 180ms;
+  --ds-motion-navigation: 200ms;
+  --ds-motion-disclosure: 235ms;
+  --ds-motion-morph: 320ms;
+  --ds-motion-stagger: 28ms;
+  --ds-motion-arrive: cubic-bezier(.16, 1, .3, 1);
+  --ds-motion-snap: cubic-bezier(.24, 1.18, .42, 1);
+  --ds-picker-scrim: rgb(16 26 44 / .31);
+  --ds-picker-thumb-shadow: 0 2px 7px rgb(20 46 95 / .24);
+  --dsw-static-neutral-300: rgb(212, 212, 212);
+  --dsw-static-neutral-550: rgb(101, 103, 107);
+  --dsw-static-red-400: rgb(242, 90, 90);
+  --dsw-static-red-600: rgb(236, 19, 19);
+  --dsw-alias-border-inverted: rgba(0, 0, 0, 0);
+  --dsw-alias-button-ghost-active-hover: var(--dsw-static-blue-100);
+  --dsw-alias-markdown-placeholder: var(--dsw-static-neutral-bluish-75);
+  --dsw-alias-interactive-bg-hover-danger: rgba(236, 19, 19, 0.05);
+  --dsw-alias-interactive-bg-hover-accent: rgba(38, 49, 72, 0.14);
+  --dsw-alias-state-error-primary: var(--dsw-static-red-600);
+  --dsw-alias-state-error-secondary: var(--dsw-static-red-400);
+  --dsw-specific-menu: var(--dsw-alias-bg-layer-3);
+  --dsw-alias-tooltip-bg: var(--dsw-static-neutral-bluish-850);
+  --dsw-shadow-lv3:
+    0 0 1px 0 rgba(0, 0, 0, 0.2), 0 0 4px 0 rgba(0, 0, 0, 0.02), 0 12px 32px 0 rgba(0, 0, 0, 0.08);
+}
+
+.workspace[data-theme="dark"] {
+  --dsw-alias-border-inverted: rgba(255, 255, 255, 0.06);
+  --dsw-alias-button-ghost-active-hover: var(--dsw-static-blue-800);
+  --dsw-alias-markdown-placeholder: var(--dsw-static-neutral-bluish-850);
+  --dsw-alias-interactive-bg-hover-danger: rgba(242, 90, 90, 0.15);
+  --dsw-alias-interactive-bg-hover-accent: rgba(255, 255, 255, 0.24);
+  --dsw-alias-state-error-primary: var(--dsw-static-red-400);
+  --dsw-alias-tooltip-bg: var(--dsw-static-neutral-bluish-750);
+}
+
+@keyframes ds-motion-panel {
+  from { opacity: .78; translate: 0 7px; }
+  to { opacity: 1; translate: none; }
+}
+@keyframes ds-motion-popover {
+  from { opacity: .6; transform: translateY(5px) scale(.985); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes ds-motion-acknowledge {
+  from { opacity: .65; }
+  to { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .workspace {
+    --ds-motion-control: 90ms;
+    --ds-motion-stagger: 0ms;
+  }
+  @keyframes ds-motion-panel { from { opacity: .86; } to { opacity: 1; } }
+  @keyframes ds-motion-popover { from { opacity: .86; } to { opacity: 1; } }
+}

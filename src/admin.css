@@ -1,0 +1,65 @@
+.ds-admin {
+  display: grid;
+  gap: 16px;
+}
+
+.ds-admin-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ds-admin-panel {
+  display: grid;
+  gap: 12px;
+  overflow-wrap: anywhere;
+}
+
+.ds-admin-billing {
+  --border-light: var(--dsw-alias-border-l2-darkmode-thin);
+}
+
+.ds-admin-panel .account-actions {
+  align-items: center;
+  margin-top: 0;
+}
+
+.ds-admin-panel .account-actions .placeholder-back {
+  margin-bottom: 0;
+}
+
+.ds-admin-search {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  margin-top: 0;
+}
+
+.ds-admin-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ds-admin-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--dsw-alias-border-l2);
+}
+
+.ds-admin-list li > button {
+  flex: 0 0 auto;
+}
+
+.ds-abuse-report-description {
+  white-space: pre-wrap;
+}
+
+@media (max-width: 420px) {
+  .ds-admin-list li {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

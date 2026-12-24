@@ -1,0 +1,13 @@
+export const project = "ds-example-synthetic";
+export const origin = "https://openai.example.invalid";
+export const eligibilityOrigin = "https://preview-14.example.invalid";
+export const syntheticIssuer = "https://preview-01.example.invalid";
+export const syntheticClient = "ds-task11-openai-synthetic";
+export const adminSubject = "task11-openai-synthetic-admin";
+export const peerSubject = "task11-openai-synthetic-peer";
+export const loginPath = "/__task11openai/login";
+export const fixtureApiKey = "sk-task11-openai-synthetic-fixture-no-provider-calls";
+export const fixtureOrganization = "org-task11synthetic";
+export const fixtureProject = "proj_task11synthetic";
+export const fixtureAnswer = "OpenAI 合成供应商";
+export const fixtureSummary = "合成推理摘要";

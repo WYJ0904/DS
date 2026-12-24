@@ -1,0 +1,49 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "ds-open-source",
+  "pages_build_output_dir": "./dist",
+  "compatibility_date": "2026-11-18",
+  "send_metrics": false,
+  "dev": { "ip": "127.0.0.1", "port": 18996, "inspector_port": 0 },
+  "vars": { "DS_ENV": "local" },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "ds-local",
+      // Local simulation identifier.
+      "database_id": "00000000-0000-4000-8000-000000000001"
+    }
+  ],
+  "env": {
+    "preview": {
+      "compatibility_flags": ["nodejs_compat"],
+      "vars": {
+        "DS_ENV": "preview",
+        "DS_AERIS_SSO_ENABLED": "false",
+        "DS_AUTH_ORIGIN": "https://preview-09.example.invalid",
+        "DS_AUTH_ALT_ORIGIN": "https://preview-10.example.invalid",
+        "DS_OWNERSHIP_ENABLED": "false",
+        "DS_OWNERSHIP_ORIGIN": "https://preview-11.example.invalid",
+        "DS_OWNERSHIP_AERIS_ORIGIN": "https://preview-08.example.invalid",
+        "DS_MERGE_PREVIEW_ENABLED": "false",
+        "DS_MERGE_PREVIEW_ORIGIN": "https://preview-12.example.invalid",
+        "AERIS_ISSUER": "https://preview-07.example.invalid",
+        "AERIS_CLIENT_ID": "ds-example-preview"
+      },
+      "services": [
+        { "binding": "DS_EMAIL_DELIVERY", "service": "ds-example-email-preview" }
+      ],
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "ds-example-preview",
+          "database_id": "00000000-0000-4000-8000-000000000003"
+        }
+      ]
+    },
+    "production": {
+      "vars": { "DS_ENV": "disabled" },
+      "d1_databases": []
+    }
+  }
+}

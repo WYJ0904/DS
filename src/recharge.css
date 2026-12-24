@@ -1,0 +1,63 @@
+.recharge-head .account-actions { margin-top: 0; justify-content: flex-end; }
+.recharge-order-actions { margin: 0 0 14px; }
+.recharge-code { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 0 0 16px; }
+.recharge-code img { display: block; max-width: 100%; object-fit: contain; }
+.recharge-code figcaption { min-width: 0; flex: 1 1 160px; font-size: 14px; overflow-wrap: anywhere; }
+.recharge-code p { margin: 4px 0 0; white-space: pre-wrap; }
+.recharge-form { margin-top: 0; }
+.recharge-form p { margin: 0; }
+.recharge-form .account-field { color: var(--dsw-alias-label-primary); min-width: 0; }
+.recharge-form .account-field input,
+.recharge-form .account-field textarea { min-width: 0; }
+.recharge-form .account-field textarea {
+  box-sizing: border-box;
+  width: 100%;
+  border: 1px solid var(--dsw-alias-border-l2);
+  border-radius: var(--ds-radius-control);
+  background: var(--dsw-alias-button-elevated-fill);
+  color: var(--dsw-alias-label-primary);
+  font: inherit;
+  padding: 8px 12px;
+  resize: vertical;
+}
+.recharge-form .account-actions { justify-content: flex-end; margin-top: 6px; }
+
+.recharge-channels {
+  display: grid;
+  gap: 8px;
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.recharge-channels legend { padding: 0 0 4px; }
+.recharge-channels label,
+.recharge-check { display: flex; align-items: center; gap: 8px; }
+.recharge-channels label {
+  min-block-size: 44px;
+  padding: 6px 10px;
+  border: 1px solid var(--dsw-alias-border-l2);
+  border-radius: var(--ds-radius-control);
+}
+.recharge-channels .recharge-recommended { border-color: var(--dsw-alias-brand-primary); }
+.recharge-channels input,
+.recharge-check input { accent-color: var(--dsw-alias-brand-primary); }
+.recharge-matching,
+.recharge-evidence { margin-block: 0 12px; }
+.recharge-matching p { margin-block: 8px 0; }
+.recharge-matching .account-actions { align-items: center; margin-block: 0; }
+.recharge-evidence img { display: block; max-inline-size: 100%; block-size: auto; margin-block-start: 8px; }
+.recharge-order summary small { display: block; margin-block-start: 3px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .recharge-code, .recharge-evidence, .recharge-matching {
+    animation: ds-motion-panel var(--ds-motion-disclosure) var(--ds-motion-arrive);
+  }
+  .recharge-channels label {
+    transition: background-color var(--ds-motion-feedback) ease, border-color var(--ds-motion-feedback) ease;
+  }
+}
+.recharge-channels label:has(input:checked) {
+  border-color: var(--dsw-alias-brand-primary);
+  background-color: var(--dsw-alias-interactive-bg-hover);
+}

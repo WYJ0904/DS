@@ -1,0 +1,35 @@
+-- Source IDs are attribution receipts. A source can disappear while a provider
+-- request is being reconciled, so the task retains no source or response text.
+CREATE TABLE ds_intelligent_memory_tasks (
+  id TEXT PRIMARY KEY,
+  account_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  usage_event_id TEXT NOT NULL UNIQUE,
+  task TEXT NOT NULL CHECK(task IN ('interpret','extract','summarize','resolve_conflict','compress','embedding','rerank','merge')),
+  provider TEXT NOT NULL CHECK(provider IN ('deepseek','google','openai')),
+  model TEXT NOT NULL,
+  conversation_id TEXT NOT NULL,
+  branch_id TEXT NOT NULL,
+  message_id TEXT NOT NULL,
+  source_revision INTEGER NOT NULL CHECK(source_revision >= 1),
+  status TEXT NOT NULL DEFAULT 'pending' CHECK(status IN ('pending','authorization_required','budget_reserved',
+    'dispatched','completed','reconciliation_required','canceled','failed')),
+  reason TEXT,
+  revision INTEGER NOT NULL DEFAULT 1 CHECK(revision >= 1),
+  authorization_id TEXT,
+  authorization_json TEXT CHECK(authorization_json IS NULL OR json_valid(authorization_json)),
+  reservation_id TEXT,
+  reservation_expires_at INTEGER,
+  quote_json TEXT CHECK(quote_json IS NULL OR json_valid(quote_json)),
+  request_digest TEXT,
+  dispatch_deadline INTEGER,
+  provider_request_id TEXT,
+  measured_json TEXT CHECK(measured_json IS NULL OR json_valid(measured_json)),
+  settlement_id TEXT,
+  proposal_id TEXT,
+  proposal_digest TEXT,
+  cancel_requested INTEGER NOT NULL DEFAULT 0 CHECK(cancel_requested IN (0,1)),
+  created_at INTEGER NOT NULL,
+  updated_at INTEGER NOT NULL,
+  UNIQUE(account_id,conversation_id,branch_id,message_id,task)
+) STRICT;
+CREATE INDEX ds_intelligent_memory_task_account_recent ON ds_intelligent_memory_tasks(account_id,created_at DESC,id DESC);

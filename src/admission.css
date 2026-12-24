@@ -1,0 +1,54 @@
+.admission-page {
+  min-height: 100%;
+  width: 100%;
+  overflow: auto;
+  background: var(--dsw-alias-bg-layer-1);
+  color: var(--dsw-alias-label-primary);
+}
+
+.admission-page-content {
+  display: grid;
+  gap: 20px;
+  max-width: 34rem;
+  margin: clamp(1rem, 7vh, 5rem) auto;
+  padding: 24px clamp(16px, 5vw, 28px);
+  animation: admission-enter 240ms cubic-bezier(.2, .7, .3, 1) both;
+}
+
+.admission-page-content > * {
+  margin-block: 0;
+}
+
+.admission-page-content > details,
+.admission-page-content > .ds-email-settings {
+  padding-block: 12px;
+  border-block-start: 1px solid var(--dsw-alias-border-l1);
+}
+
+.admission-agreement {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 8px;
+  line-height: 1.55;
+}
+
+.admission-agreement input {
+  margin-block-start: .32em;
+}
+
+.admission-code-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 10px;
+}
+
+@keyframes admission-enter {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .admission-page-content { animation: none; }
+}

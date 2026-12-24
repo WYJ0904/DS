@@ -1,0 +1,37 @@
+.ds-price-catalog { min-width: 0; }
+.ds-price-catalog > p { margin: 0 0 12px; }
+.ds-price-filters { display: grid; gap: 8px; margin-block: 16px; }
+.ds-price-filters input { width: 100%; }
+.ds-price-selects { display: flex; gap: 6px; flex-wrap: wrap; }
+.ds-price-selects > button { min-width: 0; }
+.ds-price-catalog :is(h2,td,th) { overflow-wrap: anywhere; }
+.ds-price-catalog .settings-section { border-block-end: 0; margin-block: 12px; }
+.ds-price-catalog .settings-section > h2 { padding: 0; color: var(--dsw-alias-label-primary); font-size: 15px; }
+.ds-price-catalog table { width: 100%; table-layout: fixed; border-collapse: collapse; text-align: start; font-size: 13px; }
+.ds-price-catalog th, .ds-price-catalog td {
+  border-block-end: 1px solid var(--dsw-alias-border-l1);
+  padding: 8px 8px 8px 0;
+  text-align: start;
+  vertical-align: top;
+}
+.ds-price-catalog thead th, .ds-price-secondary { color: var(--dsw-alias-label-secondary); }
+.ds-price-catalog tbody th { font-weight: 500; }
+.ds-price-catalog td:last-child, .ds-price-catalog thead th:last-child { padding-inline-end: 0; }
+.ds-price-toggle {
+  display: inline-flex; align-items: center; gap: 4px; max-width: 100%;
+  min-height: 28px; margin-block: -4px; padding: 0; border: 0; background: transparent;
+  color: inherit; text-align: start; cursor: pointer; font: inherit; font-variant-numeric: tabular-nums;
+}
+.ds-price-toggle svg { flex: none; color: var(--dsw-alias-label-secondary); }
+.ds-price-toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
+.ds-price-toggle:focus-visible { outline: 2px solid var(--dsw-alias-brand-primary); outline-offset: 2px; }
+.ds-price-expanded dl {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 16px;
+  margin: 2px 0 6px; font-variant-numeric: tabular-nums;
+}
+.ds-price-expanded dt { color: var(--dsw-alias-label-secondary); }
+.ds-price-expanded dd { margin: 2px 0 0; overflow-wrap: anywhere; }
+@media (max-width: 600px) {
+  .ds-price-toggle { min-height: 40px; }
+  .ds-price-selects > button { min-height: 40px; }
+}

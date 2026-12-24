@@ -1,0 +1,29 @@
+.chat-memory-panel {
+  display: grid;
+  gap: 0.5rem;
+  max-block-size: min(19rem, 42vh);
+  overflow: auto;
+}
+
+.chat-memory-panel .chat-notice {
+  margin: 0;
+}
+
+.chat-memory-results {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0;
+  padding-inline-start: 1.15rem;
+  overflow-wrap: anywhere;
+}
+
+.chat-memory-panel button {
+  text-align: start;
+  white-space: normal;
+}
+
+.chat-memory-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}

@@ -1,0 +1,12 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "ds-example-email-preview",
+  "main": "cloudflare/ds-email-worker.ts",
+  "compatibility_date": "2026-11-18",
+  "workers_dev": false,
+  "preview_urls": false,
+  "send_metrics": false,
+  // The default deploy stops sending. A temporary Preview deployment must pin
+  // one recipient in both a native send_email binding and DS_EMAIL_PREVIEW_RECIPIENT.
+  "observability": { "enabled": false }
+}

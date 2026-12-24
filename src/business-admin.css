@@ -1,0 +1,159 @@
+.ds-business,
+.ds-business-section {
+  min-inline-size: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.ds-business-section {
+  padding-block-start: 12px;
+  border-block-start: 1px solid var(--dsw-alias-border-l2);
+}
+
+.ds-business :is(h2, h3, p) {
+  margin: 0;
+}
+
+.ds-business-nav,
+.ds-business-heading,
+.ds-business .ds-business-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin: 0;
+}
+
+.ds-business-heading {
+  justify-content: space-between;
+}
+
+.ds-business .ds-business-filter {
+  align-items: end;
+}
+
+.ds-business-filter .account-field {
+  flex: 1 1 132px;
+  min-inline-size: 0;
+  max-inline-size: 220px;
+}
+
+.ds-business-filter input:not([type="checkbox"]) {
+  min-inline-size: 0;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.ds-business-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(146px, 100%), 1fr));
+  gap: 12px 18px;
+  margin: 0;
+  padding-block: 10px;
+  border-block: 1px solid var(--dsw-alias-border-l2);
+}
+
+.ds-business-facts dd {
+  margin: 4px 0 0;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.ds-business-facts dd,
+.ds-business-period,
+.ds-business-list {
+  font-variant-numeric: tabular-nums;
+}
+
+.ds-business details > summary {
+  cursor: pointer;
+  min-block-size: 32px;
+  align-content: center;
+}
+
+.ds-business details > p + p {
+  margin-block-start: 8px;
+}
+
+.ds-business-chart {
+  display: flex;
+  gap: 4px;
+  min-inline-size: 0;
+  overflow: auto;
+  padding: 4px;
+}
+
+.ds-business-chart button {
+  flex: 1 0 23px;
+  max-inline-size: 64px;
+  min-inline-size: 23px;
+  block-size: 104px;
+  align-items: end;
+  border-radius: 4px;
+  padding: 2px;
+}
+
+.ds-business-chart button > span {
+  inline-size: 100%;
+  max-block-size: 100%;
+  background: var(--dsw-alias-button-primary-fill);
+  opacity: .65;
+}
+
+.ds-business-chart button[aria-pressed="true"] > span {
+  opacity: 1;
+}
+
+.ds-business-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ds-business-list > li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  padding-block: 10px;
+  border-block-end: 1px solid var(--dsw-alias-border-l2);
+}
+
+.ds-business-list > .ds-business-call {
+  display: grid;
+}
+
+.ds-business-list > .ds-business-finance-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: start;
+  overflow-wrap: anywhere;
+}
+
+.ds-business-finance-row > :is(dl, details) {
+  inline-size: 100%;
+}
+
+.ds-business-list meter {
+  min-inline-size: 30px;
+  inline-size: min(96px, 25%);
+}
+
+.ds-business-evidence {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 540px) {
+  .ds-business :is(button, summary) {
+    min-block-size: 44px;
+  }
+
+  .ds-business .ds-business-chart button {
+    flex-basis: 32px;
+  }
+
+  .ds-business-list > li {
+    flex-wrap: wrap;
+  }
+}

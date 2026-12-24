@@ -1,0 +1,31 @@
+.voice-reply-actions {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  max-inline-size: 100%;
+}
+
+.voice-reply-select {
+  block-size: 30px;
+  padding-inline: 6px 3px;
+  border: 1px solid var(--dsw-alias-border-l2);
+  border-radius: var(--ds-radius-icon);
+  color: var(--dsw-alias-label-primary);
+  background: var(--dsw-alias-interactive-bg-hover);
+  font: inherit;
+  font-size: 12px;
+}
+
+.voice-reply-stop {
+  inline-size: 9px;
+  block-size: 9px;
+  border: 1.5px solid currentColor;
+  border-radius: 1px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .voice-reply-actions {
+    animation: ds-motion-panel var(--ds-motion-control) var(--ds-motion-arrive);
+  }
+}

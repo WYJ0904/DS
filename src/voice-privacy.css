@@ -1,0 +1,21 @@
+.voice-privacy-dialog p {
+  margin: 0 0 12px;
+}
+
+.voice-privacy-policy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  font-size: 13px;
+  color: var(--dsw-alias-label-secondary);
+}
+
+.voice-privacy-policy a {
+  color: var(--dsw-alias-brand-text);
+  text-underline-offset: 2px;
+}
+
+@media (pointer: coarse) {
+  .voice-privacy-dialog .control-button { min-height: 44px; }
+}

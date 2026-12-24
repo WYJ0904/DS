@@ -1,0 +1,60 @@
+{
+  "name": "ds-thewyj-uk",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "dev": "npm run build && wrangler pages dev",
+    "dev:ui": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "build:api": "wrangler pages functions build --outfile .wrangler/pages-worker.js",
+    "typecheck": "wrangler types && tsc -p tsconfig.json && tsc -p tsconfig.server.json",
+    "lint": "oxlint --deny-warnings src functions server cloudflare scripts vite.config.ts",
+    "db:migrate:local": "node scripts/db/cli.mjs migrate",
+    "check:db-schema": "node scripts/db/cli.mjs check",
+    "test:db": "node --test scripts/db/constraints.test.mjs scripts/db/task06-schema.test.mjs scripts/db/task15-tool-charging.test.mjs scripts/db/task68-wallet.test.mjs scripts/db/task71-worker.test.mjs scripts/db/task77-invite-delivery.test.mjs scripts/db/task74-adjustments.test.mjs scripts/db/task74-backend-complete.test.mjs scripts/db/task27-wallet-ledger.test.mjs scripts/db/task27-orders.test.mjs scripts/billing/task27-supplier-wallet.test.mjs scripts/db/task29-recharge.test.mjs scripts/auth/task31-erasure.test.mjs scripts/chat/task31-privacy-recovery.test.mjs && node --test --test-concurrency=1 scripts/billing/task32-supplier-dispatch.test.mjs scripts/db/platform-usage.test.mjs scripts/billing/task38-test-credit.test.mjs scripts/chat/task38-history-batches.test.mjs scripts/chat/task38-history-wallet.test.mjs scripts/chat/task15-admin-tool-self-test.test.mjs scripts/db/task11-openai-budget.test.mjs",
+    "test:db-migrations": "node --test scripts/db/migrations.test.mjs",
+    "test:ds-email": "node --test scripts/auth/ds-email.test.mjs scripts/auth/ds-email-worker.test.mjs",
+    "test:ds-merge-preview": "node --test scripts/auth/ds-merge-preview.test.mjs",
+    "test:ds-account-merge": "node --test scripts/auth/ds-merge-ledgers.test.mjs scripts/auth/ds-account-merge.test.mjs",
+    "test:ds-eligibility": "node --test scripts/auth/ds-eligibility.test.mjs",
+    "test:ds-ownership": "node --test scripts/auth/ds-ownership.test.mjs scripts/auth/ds-ownership-review.test.mjs",
+    "test:auth": "node --test --test-concurrency=1 scripts/auth/aeris-sso.test.mjs scripts/auth/ds-admin.test.mjs scripts/security/task32-abuse-reports.test.mjs scripts/security/task32-runtime-switches.test.mjs scripts/auth/task38-admission.test.mjs",
+    "check:http": "node --test scripts/check-http.mjs",
+    "check:pages-config": "node scripts/check-pages-config.mjs"
+  },
+  "devDependencies": {
+    "@types/mdast": "^4.0.4",
+    "@types/prismjs": "1.26.6",
+    "@types/react": "^18.3.31",
+    "@types/react-dom": "^18.3.7",
+    "oxlint": "^1.94.0",
+    "typescript": "^6.0.3",
+    "vite": "^8.3.8",
+    "wrangler": "^4.164.0"
+  },
+  "dependencies": {
+    "katex": "0.19.1",
+    "mdast-util-from-markdown": "^2.0.3",
+    "mdast-util-gfm-table": "2.0.1",
+    "mdast-util-math": "3.0.0",
+    "mediabunny": "1.66.5",
+    "mermaid": "12.4.0",
+    "micromark-extension-gfm-table": "2.1.2",
+    "micromark-extension-llm-math": "3.1.0",
+    "prismjs": "1.30.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "saxes": "6.0.0",
+    "unpdf": "2.2.1"
+  },
+  "overrides": {
+    "micromark-extension-llm-math": {
+      "katex": "$katex"
+    }
+  },
+  "license": "AGPL-3.0-only"
+}

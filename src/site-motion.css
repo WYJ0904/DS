@@ -1,0 +1,133 @@
+/* DS uses the existing application surfaces and motion tokens. */
+@keyframes ds-arrive-inline {
+  from { opacity: .68; translate: 5px 0; }
+  to { opacity: 1; translate: none; }
+}
+
+@keyframes ds-arrive-content {
+  from { opacity: .78; translate: 0 4px; }
+  to { opacity: 1; translate: none; }
+}
+
+@keyframes ds-active-signal {
+  0%, 100% { opacity: .55; scale: .8; }
+  50% { opacity: 1; scale: 1; }
+}
+
+.workspace .composer {
+  border-color: var(--dsw-alias-label-secondary);
+}
+
+.workspace .composer-textarea::placeholder {
+  color: var(--dsw-alias-label-secondary);
+}
+
+.workspace :is(.library-search, .history-search, .history-search-filters select,
+  .account-field :is(input:not([type="checkbox"], [type="radio"]), textarea, select),
+  .memory-settings :is(input:not([type="checkbox"], [type="radio"]), select, textarea)) {
+  border-color: var(--dsw-alias-label-secondary);
+}
+
+.workspace :is(summary, .library-search input):focus-visible {
+  outline: 2px solid var(--dsw-alias-brand-text);
+  outline-offset: 2px;
+}
+
+.role-inherit-progress {
+  display: block;
+  inline-size: min(100%, 23rem);
+  block-size: 8px;
+  margin-block: .35rem .6rem;
+  accent-color: var(--dsw-alias-brand-primary);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .workspace :where(.history-entry, .chat-source-summary, .role-option, .recharge-channels label) {
+    transition: background-color var(--ds-motion-feedback), border-color var(--ds-motion-feedback),
+      color var(--ds-motion-feedback), translate var(--ds-motion-feedback) var(--ds-motion-snap);
+  }
+
+  .workspace :where(.history-entry, .chat-source-summary, .role-option, .recharge-channels label):active:not(:disabled, [aria-disabled="true"]) {
+    translate: 0 1px;
+  }
+
+  .history-list > li,
+  .role-list > li,
+  .memory-list > li {
+    animation: ds-arrive-content var(--ds-motion-control) var(--ds-motion-arrive);
+  }
+
+  .chat-response-flow {
+    animation: ds-arrive-content var(--ds-motion-control) var(--ds-motion-arrive);
+  }
+
+  .assistant-message:is([data-state="sending"], [data-state="waiting"], [data-state="thinking"])
+    .chat-reply-status::before,
+  [data-motion-pending]::before {
+    content: "";
+    display: inline-block;
+    inline-size: .45em;
+    block-size: .45em;
+    margin-inline-end: .55em;
+    border-radius: 100%;
+    background-color: currentColor;
+    vertical-align: .15em;
+    animation: ds-active-signal 1.4s ease-in-out 3;
+  }
+
+  .chat-tool-status[data-motion-step] svg {
+    animation: ds-arrive-inline var(--ds-motion-control) var(--ds-motion-arrive);
+  }
+
+  .chat-selected-files > li,
+  .chat-file-progress,
+  .voice-input-panel > [role="status"],
+  [data-motion-receipt],
+  .admission-code-controls,
+  .wallet-entry[open] .recharge-code,
+  .recharge-evidence > img {
+    animation: ds-arrive-content var(--ds-motion-control) var(--ds-motion-arrive);
+  }
+
+  .recharge-order summary [data-motion-receipt] {
+    display: inline-block;
+  }
+
+  .chat-file-progress progress::-webkit-progress-value,
+  .history-import-progress progress::-webkit-progress-value,
+  .role-inherit-progress::-webkit-progress-value {
+    transition: inline-size var(--ds-motion-feedback) ease-out;
+  }
+
+  .voice-reply-actions:is([data-state="playing"], [data-state="paused"]) .voice-reply-select {
+    animation: ds-arrive-inline var(--ds-motion-control) var(--ds-motion-arrive);
+  }
+
+  .ds-admin-nav + *,
+  .admission-page-content > form,
+  .account-mode-selector + form {
+    animation: ds-motion-panel var(--ds-motion-navigation) var(--ds-motion-arrive);
+  }
+
+  .ds-admin-nav + * :is(.ds-admin-list, .ds-business-list) > li:nth-child(-n+4) {
+    animation: ds-arrive-inline var(--ds-motion-control) var(--ds-motion-arrive) var(--ds-motion-stagger) both;
+  }
+
+  /* Interpolate only bounded disclosure content while preserving the native toggle and focus. */
+  @supports (interpolate-size: allow-keywords) and selector(details::details-content) {
+    :where(.chat-attachments, .ds-wallet, .ds-admin, .role-dialog, .memory-settings, .admission-page-content) details::details-content,
+    :is(.chat-attempts, .reply-area, .chat-reply-detail, .history-import-previous)::details-content {
+      interpolate-size: allow-keywords;
+      block-size: 0;
+      overflow: clip;
+      overflow-clip-margin: 3px;
+      transition: block-size var(--ds-motion-disclosure) var(--ds-motion-arrive),
+        content-visibility var(--ds-motion-disclosure) allow-discrete;
+    }
+
+    :where(.chat-attachments, .ds-wallet, .ds-admin, .role-dialog, .memory-settings, .admission-page-content) details[open]::details-content,
+    :is(.chat-attempts, .reply-area, .chat-reply-detail, .history-import-previous)[open]::details-content {
+      block-size: auto;
+    }
+  }
+}

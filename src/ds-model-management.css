@@ -1,0 +1,116 @@
+.ds-model-management {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.ds-model-toolbar,
+.ds-model-card-heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+
+.ds-model-panel h3,
+.ds-model-panel h4,
+.ds-model-panel h5,
+.ds-model-management p {
+  margin: 0;
+}
+
+.ds-model-diagnostic {
+  display: block;
+  margin-top: 4px;
+  color: var(--dsw-alias-label-secondary);
+}
+
+.ds-model-panel {
+  display: grid;
+  min-width: 0;
+  gap: 12px;
+}
+
+.ds-model-fields,
+.ds-model-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 12px;
+}
+
+.ds-model-panel summary {
+  width: fit-content;
+  min-height: var(--ds-control-height-l);
+  display: list-item;
+  align-content: center;
+  cursor: pointer;
+}
+
+.ds-model-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 8px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.ds-model-list button {
+  width: 100%;
+  min-height: var(--ds-control-height-xl);
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  padding: 8px 12px;
+  border: 1px solid var(--dsw-alias-border-l2);
+  border-radius: 10px;
+  color: var(--dsw-alias-label-primary);
+  background: var(--dsw-alias-button-elevated-fill);
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+
+.ds-model-list button[aria-pressed="true"] {
+  border-color: currentColor;
+}
+
+.ds-model-list small,
+.ds-model-facts dt {
+  color: var(--dsw-alias-label-secondary);
+}
+
+.ds-model-editor,
+.ds-model-confirm {
+  margin-top: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--dsw-alias-border-l2);
+}
+
+.ds-model-editor h5 {
+  font-size: inherit;
+}
+
+.ds-model-facts {
+  margin: 12px 0;
+}
+
+.ds-model-facts dd {
+  margin: 0;
+}
+
+@media (max-width: 540px) {
+  .ds-model-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ds-model-editor,
+  .ds-model-panel[open] > :not(summary) {
+    animation: ds-motion-panel var(--ds-motion-disclosure) var(--ds-motion-arrive);
+  }
+  .ds-model-list button {
+    transition: color var(--ds-motion-feedback) ease, background-color var(--ds-motion-feedback) ease;
+  }
+}

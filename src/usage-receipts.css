@@ -1,0 +1,69 @@
+.usage-receipts { min-width: 0; }
+.usage-monthly h2 { margin: 0 0 9px; font-size: 15px; font-weight: 600; }
+
+.usage-receipt-list {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+  border-block-start: 1px solid var(--dsw-alias-border-l1);
+}
+
+.usage-receipt {
+  display: grid;
+  gap: 6px;
+  padding-block: 14px;
+  border-block-end: 1px solid var(--dsw-alias-border-l1);
+}
+
+.usage-receipt-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+
+.usage-receipt-heading h2 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.usage-receipt-heading time,
+.usage-receipt-details {
+  margin: 0;
+  font-size: 13px;
+  color: var(--dsw-alias-label-secondary);
+  overflow-wrap: anywhere;
+}
+
+.usage-receipt-meters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr));
+  gap: 6px 16px;
+  margin: 2px 0;
+  font-size: 13px;
+}
+
+.usage-receipt-meters div {
+  display: flex;
+  gap: 2px 6px;
+  align-items: baseline;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.usage-receipt-meters dt { color: var(--dsw-alias-label-secondary); }
+.usage-receipt-meters dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.usage-receipt-payment {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.usage-receipt-heading time { font-variant-numeric: tabular-nums; }

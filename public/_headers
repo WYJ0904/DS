@@ -1,0 +1,5 @@
+/*
+  Content-Security-Policy: default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'; media-src 'self' blob:; img-src 'self' blob:
+  Permissions-Policy: microphone=(self)
+  Referrer-Policy: no-referrer
+  X-Content-Type-Options: nosniff

@@ -1,0 +1,49 @@
+.ds-recharge-admin-filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 156px), 1fr));
+  gap: 12px;
+}
+
+.ds-recharge-admin-filters > * {
+  min-width: 0;
+}
+
+.ds-recharge-admin textarea,
+.ds-recharge-admin-dialog textarea {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--dsw-alias-border-l2);
+  border-radius: var(--ds-radius-control);
+  color: var(--dsw-alias-label-primary);
+  background: var(--dsw-alias-button-elevated-fill);
+  font: inherit;
+  resize: vertical;
+}
+
+.ds-recharge-channel + .ds-recharge-channel {
+  border-top: 1px solid var(--dsw-alias-border-l2);
+  padding-top: 16px;
+}
+
+.ds-recharge-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: var(--ds-control-height-xl);
+}
+
+.ds-recharge-admin summary {
+  cursor: pointer;
+}
+
+@media (max-width: 420px) {
+  .ds-recharge-admin .ds-admin-search {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ds-recharge-admin textarea,
+  .ds-recharge-admin-dialog textarea {
+    font-size: 16px;
+  }
+}

@@ -1,0 +1,35 @@
+body.task14-preview-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  height: 100dvh;
+  overflow: hidden;
+}
+.task14-preview-shell #app,
+.task14-preview-shell #app > .workspace {
+  height: 100%;
+  min-height: 0;
+  min-inline-size: 0;
+}
+.task14-preview-notice {
+  align-items: center;
+  background: #edf3fd;
+  border-block-end: 1px solid #c8d8f1;
+  color: #203956;
+  display: flex;
+  flex-wrap: wrap;
+  font: 12px/1.35 system-ui, sans-serif;
+  gap: .25rem .65rem;
+  justify-content: center;
+  padding: .26rem .55rem;
+}
+.task14-preview-notice a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: .15em;
+}
+html[data-theme="dark"] .task14-preview-notice {
+  background: #192a41;
+  border-block-end-color: #314560;
+  color: #dceaff;
+}
