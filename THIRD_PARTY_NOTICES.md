@@ -1,8 +1,8 @@
 # Third-party notices
 
-- DS-authored application code is licensed under AGPL-3.0-only (see LICENSE and ATTRIBUTION.md).
-- Material adapted from the DeepSeek open-source chat demo remains subject to its MIT license and copyright attribution. The original notice is retained in [public/licenses/deepseek-chat-demo.txt](public/licenses/deepseek-chat-demo.txt). Upstream: https://github.com/deepseek-ai/chat-demo.
-- npm packages are obtained from their original distributors. See package-lock.json for their versions and declared licenses; retain dependency copyright and license texts when distributing a built copy. The Vite build also generates runtime license notices.
+- Only original application code that WYJ0904 may license is covered by [AGPL-3.0-only](LICENSE) and [NOTICE](NOTICE). See [attribution examples](ATTRIBUTION.md).
+- Material adapted from the DeepSeek open-source chat demo remains subject to its MIT license and copyright attribution. The original notice is retained in [public/licenses/deepseek-chat-demo.txt](public/licenses/deepseek-chat-demo.txt). This includes the upstream portions in `src/deepseek-ui/` and files marked with DeepSeek headers in `src/`. Preserve those headers even in mixed files. [Upstream](https://github.com/deepseek-ai/chat-demo).
+- npm packages are obtained from their original distributors. See package-lock.json for their versions and declared licenses; retain dependency copyright and license texts when distributing a built copy. The Vite build also generates `dist/licenses/npm-runtime.md`. Keep the applicable notices and source offers, including those for MPL-2.0 components such as mediabunny. Preserve upstream license alternatives for dependencies such as DOMPurify and elkjs.
 - khroma 2.1.0 lacks a license field in the lock metadata; its upstream repository and package README identify the license as MIT (https://github.com/fabiospampinato/khroma).
 - public/brand/ contains the project branding, included for identifying the original project and maintaining the supplied interface. No trademark or endorsement rights are granted. Forks should use their own name/logo to avoid confusion.
 - public/ds-recharge-test/ contains synthetic, non-payment QR fixtures. The video fixtures in scripts/chat/fixtures/task15-video/ are synthetic FFmpeg test patterns; see their README.

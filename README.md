@@ -1,15 +1,17 @@
 # DS
 
-DS is a web AI-workspace project developed by WYJ0904. This repository is a
-sanitized source snapshot of the application. It does not contain deployment
-credentials, live data, internal operations, private Git history, or production
-acceptance evidence.
+DS is a web AI workspace developed by [WYJ0904](https://www.thewyj.uk).
+This repository is a sanitized public snapshot with independent Git history.
+It is not verified as the complete Corresponding Source of the
+[hosted service](https://ds.thewyj.uk). Operators must offer the source
+of the actual modified version to remote users where AGPL section 13 applies.
 
-- Official DS service: https://ds.thewyj.uk
-- Author and project directory: https://www.thewyj.uk (planned project portal)
-- Source license: [AGPL-3.0-only](LICENSE)
-- Attribution: [ATTRIBUTION.md](ATTRIBUTION.md)
-- Third-party notices: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)
+## License and attribution
+
+[WYJ0904](https://www.thewyj.uk) 有权授权的原创程序代码采用 [AGPL-3.0-only](LICENSE)，允许个人和商业使用、修改、二次开发及分发。
+按 [NOTICE](NOTICE) 第 7(b) 条要求保留版权、作者及[可点击的项目主页](https://www.thewyj.uk)，在适用的公开法律声明中展示。
+分发或提供适用第 13 条的修改版网络服务时，请履行对应源代码义务。详见[署名与示例](ATTRIBUTION.md)及[第三方声明](THIRD_PARTY_NOTICES.md)。
+源自 DeepSeek Chat Demo 的部分继续适用 [MIT 原文及版权声明](public/licenses/deepseek-chat-demo.txt)。公开快照不能作为线上服务完整对应源代码的证明。
 
 ## Local development
 
