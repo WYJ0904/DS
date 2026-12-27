@@ -1,5 +1,13 @@
 # DS
 
+AI 聊天与资料空间，独立脱敏源码快照。 DS is an AI workspace for conversations and documents.
+
+[官网](https://ds.thewyj.uk) · [GitHub](https://github.com/WYJ0904/DS) · [AGPL-3.0-only](LICENSE) · [署名](NOTICE) · [第三方](THIRD_PARTY_NOTICES.md) · [贡献](CONTRIBUTING.md) · [安全报告](SECURITY.md)
+
+Node.js 环境下执行 `npm ci`、`npm run build`、`npm run test:auth`。参照下方配置在自有 Pages 项目构建 API 和绑定独立的测试数据。
+
+公开源码按需维护。分发前请核对第三方许可与独立素材的授权范围，线上版本可能与本仓库不同。
+
 DS is a web AI workspace developed by [WYJ0904](https://www.thewyj.uk).
 This repository is a sanitized public snapshot with independent Git history.
 It is not verified as the complete Corresponding Source of the
