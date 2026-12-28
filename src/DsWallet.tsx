@@ -8,7 +8,7 @@ import { IconChevronDownOutline14 } from "./icons";
 import { DsRecharge } from "./DsRecharge";
 import "./wallet.css";
 
-const aerisWallet = "https://thewyj.uk/account#wallet";
+const aerisWallet = "https://aeris.thewyj.uk/account#wallet";
 const labels = { funding: walletText("充值入账", "Top-up credited", "入金済み"), usage: walletText("消费结算", "Usage charge", "利用料金"), refund: walletText("退款", "Refund", "返金"), reversal: walletText("冲正", "Reversal", "取消処理"), adjustment: walletText("人工调整", "Manual adjustment", "手動調整"), hold: walletText("资金预留", "Funds on hold", "保留金"), order: walletText("充值订单", "Top-up order", "入金注文") };
 const states = { posted: walletText("已入账", "Posted", "反映済み"), held: walletText("已预留", "On hold", "保留中"), dispatched: walletText("处理中", "Processing", "処理中"), unknown: walletText("待核对", "Under review", "要照合"), pending_review: walletText("待核验", "Awaiting verification", "確認待ち"), rejected: walletText("已驳回", "Rejected", "却下") };
 const filters: { value: WalletFilter; label: string }[] = [
@@ -75,8 +75,8 @@ function parseBudget(input: string) {
 
 function Entry({ row }: { row: WalletEntry }) {
   const origin = row.product === "aeris" ? "Aeris" : row.product === "ds" ? "DS" : null;
-  const related = row.product === "ds" ? "/usage" : row.business === "membership" ? "https://thewyj.uk/account#membership"
-    : row.business === "expansion" ? "https://thewyj.uk/transfer" : aerisWallet;
+  const related = row.product === "ds" ? "/usage" : row.business === "membership" ? "https://aeris.thewyj.uk/account#membership"
+    : row.business === "expansion" ? "https://aeris.thewyj.uk/transfer" : aerisWallet;
   const sign = row.amountMicros === "0" || row.direction === "none" ? "" : row.direction === "credit" ? "+" : "−";
   return <li><details className="wallet-entry">
     <summary><span>{origin ? origin + " · " : ""}{labels[row.kind]}{row.state === "posted" ? "" : " · " + states[row.state]}</span>

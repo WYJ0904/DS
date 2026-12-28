@@ -4,7 +4,9 @@ AI 聊天与资料空间，独立脱敏源码快照。 DS is an AI workspace for
 
 [官网](https://ds.thewyj.uk) · [Aeris](https://aeris.thewyj.uk/) · [GitHub](https://github.com/WYJ0904/DS) · [AGPL-3.0-only](LICENSE) · [署名](NOTICE) · [第三方](THIRD_PARTY_NOTICES.md) · [贡献](CONTRIBUTING.md) · [安全报告](SECURITY.md)
 
-Node.js 环境下执行 `npm ci`、`npm run build`、`npm run test:auth`。参照下方配置在自有 Pages 项目构建 API 和绑定独立的测试数据。
+[自建与离线验证](docs/SELF_HOSTING.md)包含本地启动、可选服务、独立部署与回归测试步骤。
+
+Node.js 24.x 环境下执行 `npm ci`、`npm run build`、`npm run test:auth`。参照下方配置在自有 Pages 项目构建 API 和绑定独立的测试数据。
 
 公开源码按需维护。分发前请核对第三方许可与独立素材的授权范围，线上版本可能与本仓库不同。
 

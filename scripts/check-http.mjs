@@ -96,6 +96,15 @@ test("the browser bundle keeps model credentials out and serves license notices"
     assert.doesNotMatch(source, privateConfig, name);
   }
 
+  const attribution = await request("/licenses/ds-attribution.html");
+  assert.equal(attribution.status, 200);
+  const credits = await attribution.text();
+  assert.ok(credits.includes('href="https://www.thewyj.uk">WYJ0904'));
+  assert.ok(credits.includes('href="./deepseek-chat-demo.txt"'));
+  const license = await request("/licenses/AGPL-3.0.txt");
+  assert.equal(license.status, 200);
+  assert.equal(await license.text(), await readFile(new URL("../LICENSE", import.meta.url), "utf8"));
+
   const upstream = await request("/licenses/deepseek-chat-demo.txt");
   assert.equal(upstream.status, 200);
   assert.match(await upstream.text(), /Copyright \(c\) 2026 DeepSeek/);

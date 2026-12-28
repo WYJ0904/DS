@@ -7,6 +7,8 @@ import { HistoryError } from "./chat-history-api";
 
 function aerisSite(origin: string | undefined) {
   if (typeof origin !== "string") return null;
+  // The production identity issuer remains stable when the website moves.
+  if (origin === "https://thewyj.uk") return "https://aeris.thewyj.uk/";
   try {
     const url = new URL(origin);
     const loopback = url.hostname === "127.0.0.1" || url.hostname === "localhost";
